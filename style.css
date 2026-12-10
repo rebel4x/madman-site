@@ -368,3 +368,55 @@
     drop-shadow(0 2px 6px rgba(0,0,0,.98))
     drop-shadow(0 0 9px rgba(112,0,20,.52));
 }
+
+
+/* Silhouette eyes: no pale whites, only shadowed eye shapes and red pupils. */
+.flower-link .mad-eye{
+  opacity:.94;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.98)) drop-shadow(0 0 4px rgba(75,0,10,.25));
+}
+.flower-link .eye-shadow{
+  fill:#020203;
+  stroke:#10090c;
+  stroke-width:5;
+}
+.flower-link .eye-silhouette{
+  fill:#080709;
+  stroke:#24141a;
+  stroke-width:2.2;
+}
+.flower-link .eye-silhouette-rim{
+  fill:#050506;
+  stroke:#170d12;
+  stroke-width:1.2;
+}
+.flower-link .eye-lid-dark{
+  fill:none;
+  stroke:#211117;
+  stroke-width:3.4;
+  stroke-linecap:round;
+}
+.flower-link .eye-corner-dark{
+  fill:none;
+  stroke:#28121a;
+  stroke-width:2.2;
+  stroke-linecap:round;
+}
+.flower-link .eye-red-pupil{
+  fill:#bb1028;
+  stroke:#620614;
+  stroke-width:2;
+  filter:drop-shadow(0 0 3px rgba(184,0,28,.75));
+}
+.flower-link .eye-red-pupil-core{
+  fill:#160207;
+  opacity:.94;
+}
+.flower-link .eye-red-glint{
+  fill:#d96a76;
+  opacity:.52;
+}
+.flower-link:hover .mad-eye,
+.flower-link:focus-visible .mad-eye{
+  filter:drop-shadow(0 3px 9px rgba(0,0,0,.98)) drop-shadow(0 0 7px rgba(115,0,18,.55));
+}
