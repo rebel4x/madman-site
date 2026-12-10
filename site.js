@@ -51,9 +51,9 @@
     shopCartView.hidden = stage !== 'cart';
     shopCheckoutView.hidden = stage !== 'checkout';
     shopCartCount.textContent = cartHasChain ? '1' : '0';
+    cashAppCheckoutLink.href = CASH_APP_PAYMENT_URL;
     cashAppCheckoutLink.hidden = !CASH_APP_PAYMENT_URL;
     cashAppSetupMessage.hidden = Boolean(CASH_APP_PAYMENT_URL);
-    if (CASH_APP_PAYMENT_URL) cashAppCheckoutLink.href = CASH_APP_PAYMENT_URL;
   };
   document.getElementById('addToCartButton').addEventListener('click', () => {
     cartHasChain = true;
