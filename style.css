@@ -420,3 +420,47 @@
 .flower-link:focus-visible .mad-eye{
   filter:drop-shadow(0 3px 9px rgba(0,0,0,.98)) drop-shadow(0 0 7px rgba(115,0,18,.55));
 }
+
+
+/* Cart and hosted PayPal checkout */
+.shop-add-button,.shop-paypal-button{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  width:100%;min-height:48px;margin:16px 0 0;padding:12px 16px;
+  border:1px solid rgba(190,184,190,.36);background:rgba(0,0,0,.55);
+  color:#d8d2d6;text-align:center;font-family:var(--mono);
+  font-size:10px;letter-spacing:.2em;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.shop-add-button:hover,.shop-paypal-button:hover{
+  background:rgba(80,0,12,.24);border-color:rgba(150,45,60,.7);color:#eee;
+}
+.shop-add-button span,.shop-paypal-button span{font-family:var(--serif);font-size:20px;line-height:1}
+.shop-cart-link,.shop-back-button{
+  display:block;margin:12px auto 0;border:0;background:transparent;color:#777178;
+  font-family:var(--mono);font-size:8px;letter-spacing:.18em;cursor:pointer;
+  text-align:center;padding:8px 10px;
+}
+.shop-cart-link:hover,.shop-back-button:hover{color:#d3cdd1}
+.shop-cart-link span{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:5px;border:1px solid rgba(180,175,180,.4);border-radius:50%;font-size:8px}
+.shop-stage{width:min(100%,340px);margin:20px auto 2px;text-align:left}
+.shop-stage[hidden]{display:none}
+.shop-stage-kicker{margin:4px 0 19px;text-align:center;color:#8c858c;font-size:8px;letter-spacing:.28em}
+.shop-cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(190,185,190,.18);border-bottom:1px solid rgba(190,185,190,.18)}
+.shop-cart-item img{width:68px;height:68px;object-fit:contain;background:#000;border:1px solid rgba(190,185,190,.2)}
+.shop-cart-item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.shop-cart-item-copy strong{font-family:var(--serif);font-size:18px;font-weight:500;color:#e0dadd}
+.shop-cart-item-copy span,.shop-cart-item-copy small{color:#89828a;font-size:8px;letter-spacing:.12em}
+.shop-cart-item-price{font-family:var(--serif);font-size:17px;font-weight:500;white-space:nowrap}
+.shop-cart-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;color:#a29ba2;font-size:9px;letter-spacing:.17em}
+.shop-cart-total strong{font-family:var(--serif);font-size:23px;font-weight:500;color:#e2dce0;letter-spacing:.04em}
+.shop-stage-note{margin:10px 0 14px!important;color:#88818a!important;font-size:9px!important;line-height:1.7!important;text-align:center;letter-spacing:.04em}
+.shop-checkout-title{margin:0 0 18px;text-align:center;font-family:var(--serif);font-size:26px;font-weight:500;color:#ded8dc}
+.shop-checkout-line{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(190,185,190,.18);color:#bbb4bb;font-size:10px;letter-spacing:.08em}
+.shop-checkout-line strong{font-family:var(--serif);font-size:17px;font-weight:500;color:#e0dadd}
+.shop-paypal-button{box-sizing:border-box;text-decoration:none;border-color:rgba(180,150,105,.52);color:#eee2d4}
+.shop-paypal-button[hidden]{display:none}
+.shop-paypal-pending{margin:16px 0 0;padding:14px;border:1px solid rgba(180,150,105,.25);background:rgba(80,60,30,.08);text-align:center}
+.shop-paypal-pending[hidden]{display:none}
+.shop-paypal-pending strong,.shop-paypal-pending span{display:block}
+.shop-paypal-pending strong{color:#c3ab8a;font-size:8px;letter-spacing:.2em}
+.shop-paypal-pending span{margin-top:7px;color:#958b80;font-size:9px;line-height:1.6}

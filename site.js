@@ -1,4 +1,7 @@
 (() => {
+  // Set this to the PayPal Payment Link from the seller's PayPal Business account.
+  // Customer card details are entered on PayPal's hosted checkout, not on this site.
+  const PAYPAL_PAYMENT_URL = '';
   const wrap = document.getElementById('vesperWrap');
   const figure = document.getElementById('vesper');
   const status = document.getElementById('status');
@@ -36,6 +39,39 @@
   const shopProductImage = document.getElementById('shopProductImage');
   const shopProductCount = document.getElementById('shopProductCount');
   const shopProductVisual = document.getElementById('shopProductVisual');
+  const shopProductView = document.getElementById('shopProductView');
+  const shopCartView = document.getElementById('shopCartView');
+  const shopCheckoutView = document.getElementById('shopCheckoutView');
+  const shopCartCount = document.getElementById('shopCartCount');
+  const paypalCheckoutLink = document.getElementById('paypalCheckoutLink');
+  const paypalSetupMessage = document.getElementById('paypalSetupMessage');
+  let cartHasChain = false;
+
+  const showShopStage = (stage) => {
+    shopProductView.hidden = stage !== 'product';
+    shopCartView.hidden = stage !== 'cart';
+    shopCheckoutView.hidden = stage !== 'checkout';
+    shopCartCount.textContent = cartHasChain ? '1' : '0';
+    paypalCheckoutLink.hidden = !PAYPAL_PAYMENT_URL;
+    paypalSetupMessage.hidden = Boolean(PAYPAL_PAYMENT_URL);
+    if (PAYPAL_PAYMENT_URL) paypalCheckoutLink.href = PAYPAL_PAYMENT_URL;
+  };
+  document.getElementById('addToCartButton').addEventListener('click', () => {
+    cartHasChain = true;
+    showShopStage('cart');
+  });
+  document.getElementById('openCartButton').addEventListener('click', () => {
+    showShopStage(cartHasChain ? 'cart' : 'product');
+  });
+  document.getElementById('removeFromCartButton').addEventListener('click', () => {
+    cartHasChain = false;
+    showShopStage('product');
+  });
+  document.getElementById('backToProductButton').addEventListener('click', () => showShopStage('product'));
+  document.getElementById('continueCheckoutButton').addEventListener('click', () => {
+    if (cartHasChain) showShopStage('checkout');
+  });
+  document.getElementById('backToCartButton').addEventListener('click', () => showShopStage('cart'));
   const shopSlides = [
     { src:'assets/bullet-chain-main.webp', alt:'The Bullet Chain pendant displayed alone against a black background', label:'THE PENDANT' },
     { src:'assets/bullet-chain-worn-1.webp', alt:'The Bullet Chain worn with a blue-and-white checked shirt', label:'WORN VIEW' },
@@ -77,7 +113,10 @@
     modalKicker.textContent = item.kicker; modalTitle.textContent = item.title; modalText.textContent = item.text;
     modalText.hidden = isShop;
     shopProduct.hidden = !isShop;
-    if (isShop) showShopSlide(0);
+    if (isShop) {
+      showShopSlide(0);
+      showShopStage('product');
+    }
     modalAction.textContent = item.action; modalAction.href = item.href; modalAction.hidden = isShop || !item.action;
     backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden','false'); document.getElementById('modalClose').focus();
   }));

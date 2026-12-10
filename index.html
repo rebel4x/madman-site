@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050506">
 <meta name="description" content="MADMAN AWOKEN — enter the archive, find the signal, and meet the thing in the dark.">
-<title>MADMAN AWOKEN — The Threshold</title><link rel="stylesheet" href="style.css?v=silhouette-red-pupils-1">
+<title>MADMAN AWOKEN — The Threshold</title><link rel="stylesheet" href="style.css?v=cart-checkout-ui-1">
 </head>
 <body>
 <main class="scene" aria-label="MADMAN AWOKEN main menu">
@@ -97,25 +97,61 @@
     <h2 id="modalTitle">Notes</h2>
     <p id="modalText"></p>
     <div class="shop-product" id="shopProduct" hidden>
-      <div class="shop-product-visual" id="shopProductVisual" aria-roledescription="carousel" aria-label="Bullet Chain product photos">
-        <img id="shopProductImage" src="assets/bullet-chain-main.webp" alt="Bullet Chain pendant on a black background" draggable="false">
-        <button class="shop-product-prev" id="shopProductPrev" type="button" aria-label="Previous product photo">‹</button>
-        <button class="shop-product-next" id="shopProductNext" type="button" aria-label="Next product photo">›</button>
+      <div id="shopProductView">
+        <div class="shop-product-visual" id="shopProductVisual" aria-roledescription="carousel" aria-label="Full Auto Chain product photos">
+          <img id="shopProductImage" src="assets/bullet-chain-main.webp" alt="Full Auto Chain pendant on a black background" draggable="false">
+          <button class="shop-product-prev" id="shopProductPrev" type="button" aria-label="Previous product photo">‹</button>
+          <button class="shop-product-next" id="shopProductNext" type="button" aria-label="Next product photo">›</button>
+        </div>
+        <div class="shop-product-details">
+          <span id="shopProductCount">01 / 04 — THE PENDANT</span>
+          <strong class="shop-product-price">$25</strong>
+        </div>
+        <p class="shop-product-hint">SWIPE TO SEE IT WORN</p>
+        <div class="shop-product-dots" id="shopProductDots" aria-label="Choose product photo">
+          <button type="button" data-shop-slide="0" aria-label="Photo 1: pendant" aria-current="true"></button>
+          <button type="button" data-shop-slide="1" aria-label="Photo 2: worn view"></button>
+          <button type="button" data-shop-slide="2" aria-label="Photo 3: worn view"></button>
+          <button type="button" data-shop-slide="3" aria-label="Photo 4: close-up"></button>
+        </div>
+        <button class="shop-add-button" id="addToCartButton" type="button">ADD TO CART <span>+</span></button>
+        <button class="shop-cart-link" id="openCartButton" type="button">VIEW CART <span id="shopCartCount">0</span></button>
       </div>
-      <div class="shop-product-details">
-        <span id="shopProductCount">01 / 04 — THE PENDANT</span>
-        <strong class="shop-product-price">$25</strong>
-      </div>
-      <p class="shop-product-hint">SWIPE TO SEE IT WORN</p>
-      <div class="shop-product-dots" id="shopProductDots" aria-label="Choose product photo">
-        <button type="button" data-shop-slide="0" aria-label="Photo 1: pendant" aria-current="true"></button>
-        <button type="button" data-shop-slide="1" aria-label="Photo 2: worn view"></button>
-        <button type="button" data-shop-slide="2" aria-label="Photo 3: worn view"></button>
-        <button type="button" data-shop-slide="3" aria-label="Photo 4: close-up"></button>
-      </div>
+
+      <section class="shop-stage" id="shopCartView" hidden aria-label="Shopping cart">
+        <div class="shop-stage-kicker">YOUR CART</div>
+        <div class="shop-cart-item">
+          <img src="assets/bullet-chain-main.webp" alt="Full Auto Chain pendant">
+          <div class="shop-cart-item-copy">
+            <strong>Full Auto Chain</strong>
+            <span>Bullet pendant necklace</span>
+            <small>QTY 1</small>
+          </div>
+          <strong class="shop-cart-item-price">$25.00</strong>
+        </div>
+        <div class="shop-cart-total"><span>SUBTOTAL</span><strong>$25.00</strong></div>
+        <p class="shop-stage-note">Shipping and any applicable taxes are shown by PayPal before you pay.</p>
+        <button class="shop-add-button" id="continueCheckoutButton" type="button">CONTINUE TO CHECKOUT <span>→</span></button>
+        <button class="shop-back-button" id="removeFromCartButton" type="button">REMOVE ITEM</button>
+        <button class="shop-back-button" id="backToProductButton" type="button">← BACK TO PRODUCT</button>
+      </section>
+
+      <section class="shop-stage" id="shopCheckoutView" hidden aria-label="Checkout">
+        <div class="shop-stage-kicker">SECURE CHECKOUT</div>
+        <h3 class="shop-checkout-title">Your order</h3>
+        <div class="shop-checkout-line"><span>Full Auto Chain × 1</span><strong>$25.00</strong></div>
+        <div class="shop-cart-total"><span>SUBTOTAL</span><strong>$25.00</strong></div>
+        <p class="shop-stage-note">You’ll finish payment on PayPal’s secure hosted checkout page. PayPal can offer debit or credit card payment where available; this website never asks for or stores your card number.</p>
+        <a class="shop-paypal-button" id="paypalCheckoutLink" href="#" target="_blank" rel="noopener noreferrer" hidden>PAY SECURELY WITH PAYPAL <span>↗</span></a>
+        <div class="shop-paypal-pending" id="paypalSetupMessage">
+          <strong>PAYPAL SETUP NEEDED</strong>
+          <span>The cart is ready. Add your PayPal Payment Link to activate payment.</span>
+        </div>
+        <button class="shop-back-button" id="backToCartButton" type="button">← BACK TO CART</button>
+      </section>
     </div>
     <a class="modal-action" id="modalAction" href="#" hidden>OPEN GALLERY ↗</a>
   </section>
 </div>
-<script src="site.js?v=madman-flower-1"></script>
+<script src="site.js?v=cart-checkout-ui-1"></script>
 </body></html>
