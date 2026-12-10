@@ -1,6 +1,5 @@
 (() => {
-  // Set this to the PayPal Payment Link from the seller's PayPal Business account.
-  // Customer card details are entered on PayPal's hosted checkout, not on this site.
+  // Customer completes the payment in Cash App; this site does not collect payment card details.
   const CASH_APP_PAYMENT_URL = 'https://cash.app/$vangu4rd';
   const wrap = document.getElementById('vesperWrap');
   const figure = document.getElementById('vesper');
