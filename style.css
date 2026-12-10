@@ -199,3 +199,48 @@
       transparent 83.6%
     );
 }
+
+
+/* MADMAN navigation eye: blood-red iris, alert gaze that scans on hover. */
+.flower-link .mad-eye{
+  display:block;
+  width:clamp(72px,9.3vw,116px);
+  height:clamp(72px,9.3vw,116px);
+  overflow:visible;
+  opacity:.96;
+  filter:drop-shadow(0 0 7px rgba(145,0,16,.34));
+  transition:transform .32s ease,filter .32s ease,opacity .32s ease;
+}
+.flower-link .eye-outline{fill:#170204;stroke:#7d101c;stroke-width:3.2;stroke-linejoin:round}
+.flower-link .eye-sclera{fill:#c6b8b5;stroke:#6f252b;stroke-width:1.1}
+.flower-link .eye-veins{fill:none;stroke:#8d1c2a;stroke-width:1.5;stroke-linecap:round;opacity:.82}
+.flower-link .eye-iris{fill:#c20d25;stroke:#57000d;stroke-width:2}
+.flower-link .eye-pupil-core{fill:#090305}
+.flower-link .eye-glint{fill:#ffe6e3;opacity:.84}
+.flower-link .eye-glint-small{opacity:.55}
+.flower-link .eye-lid{fill:none;stroke:#c23a43;stroke-width:2;stroke-linecap:round;opacity:.8}
+.flower-link:hover .mad-eye,
+.flower-link:focus-visible .mad-eye{
+  transform:scale(1.09);
+  opacity:1;
+  filter:drop-shadow(0 0 13px rgba(190,0,24,.72));
+}
+.flower-link:hover .eye-pupil,
+.flower-link:focus-visible .eye-pupil{
+  animation:madEyeLook 1.15s ease-in-out infinite;
+  transform-box:view-box;
+  transform-origin:60px 60px;
+}
+@keyframes madEyeLook{
+  0%,100%{transform:translateX(0)}
+  22%{transform:translateX(-12px)}
+  50%{transform:translateX(10px)}
+  76%{transform:translateX(-7px)}
+}
+@media(max-width:700px){
+  .flower-link .mad-eye{width:clamp(58px,15vw,86px);height:clamp(58px,15vw,86px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .flower-link:hover .eye-pupil,.flower-link:focus-visible .eye-pupil{animation:none}
+  .flower-link .mad-eye{transition:none}
+}
