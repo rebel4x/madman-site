@@ -29,42 +29,60 @@
   const close = () => { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden','true'); };
   const content = {
     notes: { kicker:'A NOTE LEFT IN THE WALL', title:'Notes', text:'The lights flicker even when the power is gone. Do not follow the sound beneath the floor. If the figure moves, look away only once.', action:'OPEN THE GALLERY ↗', href:'gallery.html' },
-    shop: { kicker:'ROOM 004 / SEALED', title:'The shop is sleeping', text:'There is nothing for sale here yet. The shelves are empty, but something has been left behind.', action:'RETURN TO THE THRESHOLD', href:'index.html' },
-    help: { kicker:'HOW TO MOVE THROUGH THIS PLACE', title:'Help', text:'Choose one of the flower markers. Gallery opens the photo archive. Notes and shop reveal hidden rooms. Music turns a quiet ambient drone on or off. Move your pointer over Vesper and she will shift toward it. The game entrance is hidden here.', action:'ENTER THE GAME ↗', href:'https://madmanawoken.base44.app/' }
+    shop: { kicker:'SHOP / AVAILABLE', title:'Bullet Chain', text:'', action:'', href:'' },
+    help: { kicker:'HOW TO MOVE THROUGH THIS PLACE', title:'Help', text:'Choose one of the flower markers. Gallery opens the photo archive. Notes and shop reveal hidden rooms. Music opens the MADMAN AWOKEN Spotify artist page. Move your pointer over Vesper and she will shift toward it. The game entrance is hidden here.', action:'ENTER THE GAME ↗', href:'https://madmanawoken.base44.app/' }
   };
+  const shopProduct = document.getElementById('shopProduct');
+  const shopProductImage = document.getElementById('shopProductImage');
+  const shopProductCount = document.getElementById('shopProductCount');
+  const shopProductVisual = document.getElementById('shopProductVisual');
+  const shopSlides = [
+    { src:'assets/bullet-chain-main.webp', alt:'The Bullet Chain pendant displayed alone against a black background', label:'THE PENDANT' },
+    { src:'assets/bullet-chain-worn-1.webp', alt:'The Bullet Chain worn with a blue-and-white checked shirt', label:'WORN VIEW' },
+    { src:'assets/bullet-chain-worn-2.webp', alt:'The Bullet Chain worn, seen from a second angle', label:'WORN VIEW' },
+    { src:'assets/bullet-chain-worn-close.webp', alt:'Close-up of the Bullet Chain worn at the neck', label:'DETAIL' }
+  ];
+  let currentShopSlide = 0;
+  const showShopSlide = (index) => {
+    currentShopSlide = (index + shopSlides.length) % shopSlides.length;
+    const slide = shopSlides[currentShopSlide];
+    shopProductImage.src = slide.src;
+    shopProductImage.alt = slide.alt;
+    shopProductCount.textContent = String(currentShopSlide + 1).padStart(2,'0') + ' / ' + String(shopSlides.length).padStart(2,'0') + ' — ' + slide.label;
+    document.querySelectorAll('[data-shop-slide]').forEach((dot, i) => {
+      const active = i === currentShopSlide;
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  };
+  document.getElementById('shopProductPrev').addEventListener('click', () => showShopSlide(currentShopSlide - 1));
+  document.getElementById('shopProductNext').addEventListener('click', () => showShopSlide(currentShopSlide + 1));
+  document.querySelectorAll('[data-shop-slide]').forEach(dot => dot.addEventListener('click', () => showShopSlide(Number(dot.dataset.shopSlide))));
+  let swipeStartX = null;
+  shopProductVisual.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    swipeStartX = event.clientX;
+  });
+  shopProductVisual.addEventListener('pointerup', event => {
+    if (swipeStartX === null) return;
+    const distance = event.clientX - swipeStartX;
+    swipeStartX = null;
+    if (Math.abs(distance) > 35) showShopSlide(currentShopSlide + (distance < 0 ? 1 : -1));
+  });
+  shopProductVisual.addEventListener('pointercancel', () => { swipeStartX = null; });
+
   document.querySelectorAll('[data-modal]').forEach(button => button.addEventListener('click', () => {
     const item = content[button.dataset.modal]; if (!item) return;
+    const isShop = button.dataset.modal === 'shop';
     modalKicker.textContent = item.kicker; modalTitle.textContent = item.title; modalText.textContent = item.text;
-    modalAction.textContent = item.action; modalAction.href = item.href; modalAction.hidden = false;
+    modalText.hidden = isShop;
+    shopProduct.hidden = !isShop;
+    if (isShop) showShopSlide(0);
+    modalAction.textContent = item.action; modalAction.href = item.href; modalAction.hidden = isShop || !item.action;
     backdrop.classList.add('open'); backdrop.setAttribute('aria-hidden','false'); document.getElementById('modalClose').focus();
   }));
   document.getElementById('modalClose').addEventListener('click', close);
   backdrop.addEventListener('click', e => { if (e.target === backdrop) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  // User-initiated low ambient drone. Nothing plays until the music flower is pressed.
-  const toggle = document.getElementById('musicToggle');
-  const label = document.getElementById('musicLabel');
-  let audioContext = null, master = null, oscillators = [];
-  const stopMusic = () => {
-    if (!audioContext || !master) return;
-    const ctx = audioContext;
-    master.gain.setTargetAtTime(0, ctx.currentTime, .25);
-    setTimeout(() => { oscillators.forEach(o => { try { o.stop(); } catch (_) {} }); oscillators = []; ctx.close().catch(()=>{}); audioContext = null; master = null; }, 900);
-  };
-  toggle.addEventListener('click', async () => {
-    if (audioContext) {
-      stopMusic(); toggle.setAttribute('aria-pressed','false'); label.textContent='music'; say('THE SILENCE RETURNS'); return;
-    }
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) throw new Error('Audio unavailable');
-      audioContext = new Ctx(); await audioContext.resume();
-      master = audioContext.createGain(); master.gain.value = 0.0001; master.connect(audioContext.destination);
-      const notes = [55, 55.7, 82.4];
-      notes.forEach((hz,i) => { const osc = audioContext.createOscillator(); const gain = audioContext.createGain(); osc.type = i === 2 ? 'triangle' : 'sine'; osc.frequency.value = hz; gain.gain.value = i === 2 ? .12 : .23; osc.connect(gain); gain.connect(master); osc.start(); oscillators.push(osc); });
-      master.gain.setTargetAtTime(.045, audioContext.currentTime, 1.8);
-      toggle.setAttribute('aria-pressed','true'); label.textContent='music on'; say('A LOW SOUND BEGINS');
-    } catch (_) { audioContext = null; say('THE MUSIC CANNOT BE HEARD HERE'); }
-  });
+
 })();
