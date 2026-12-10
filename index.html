@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050506">
+<meta name="description" content="MADMAN AWOKEN — enter the archive, find the signal, and meet the thing in the dark.">
+<title>MADMAN AWOKEN — The Threshold</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="scene" aria-label="MADMAN AWOKEN main menu">
+  <div class="curtain-shadow" aria-hidden="true"></div>
+  <div class="micro-brand">M A D M A N &nbsp; / &nbsp; A W O K E N</div>
+  <div class="vesper-wrap" id="vesperWrap" aria-label="Vesper, a floating shadow with eight arms and two legs">
+    <img class="vesper" id="vesper" src="assets/vesper-site.webp" alt="A floating black silhouette with eight arms and two dangling legs" draggable="false">
+  </div>
+  <span class="divider-bar bar-a" aria-hidden="true"></span><span class="divider-bar bar-b" aria-hidden="true"></span>
+  <span class="divider-bar bar-c" aria-hidden="true"></span><span class="divider-bar bar-d" aria-hidden="true"></span>
+  <nav class="flower-menu" aria-label="Main menu">
+<button class="flower-link notes" type="button" data-modal="notes" aria-label="Notes — open the notes room">
+      <svg class="blossom" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse class="petal" cx="60" cy="31" rx="19" ry="29"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(72 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(144 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(216 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(288 60 60)"/><circle class="core" cx="60" cy="60" r="9"/></g></svg><span class="label">notes</span>
+    </button>
+    <a class="flower-link gallery" href="gallery.html" aria-label="Gallery — view personal photographs">
+      <svg class="blossom" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse class="petal" cx="60" cy="31" rx="19" ry="29"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(72 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(144 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(216 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(288 60 60)"/><circle class="core" cx="60" cy="60" r="9"/></g></svg><span class="label">gallery</span>
+    </a>
+    <button class="flower-link shop" type="button" data-modal="shop" aria-label="Shop — view shop status">
+      <svg class="blossom" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse class="petal" cx="60" cy="31" rx="19" ry="29"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(72 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(144 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(216 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(288 60 60)"/><circle class="core" cx="60" cy="60" r="9"/></g></svg><span class="label">shop</span>
+    </button>
+    <button class="flower-link music" id="musicToggle" type="button" aria-label="Toggle ambient music" aria-pressed="false">
+      <svg class="blossom" viewBox="0 0 120 120" aria-hidden="true"><g><ellipse class="petal" cx="60" cy="31" rx="19" ry="29"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(72 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(144 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(216 60 60)"/><ellipse class="petal" cx="60" cy="31" rx="19" ry="29" transform="rotate(288 60 60)"/><circle class="core" cx="60" cy="60" r="9"/></g></svg><span class="label" id="musicLabel">music</span>
+    </button>
+  </nav>
+  <div class="status" id="status" aria-live="polite"></div>
+  <button class="help-link" type="button" data-modal="help">help</button>
+  <div class="grain-vignette" aria-hidden="true"></div>
+</main>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <section class="modal-card" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button><div class="modal-kicker" id="modalKicker">ARCHIVE ROOM</div><h2 id="modalTitle">Notes</h2><p id="modalText"></p><a class="modal-action" id="modalAction" href="#" hidden>OPEN GALLERY ↗</a></section>
+</div>
+<script src="site.js"></script>
+</body></html>
