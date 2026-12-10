@@ -67,3 +67,24 @@
 .shop-product-dots button{width:7px;height:7px;padding:0;border:1px solid #858087;border-radius:50%;background:transparent;cursor:pointer}
 .shop-product-dots button[aria-current="true"]{background:#c7c0c6;border-color:#c7c0c6;transform:scale(1.2)}
 @media(max-width:480px){.modal-card{padding:28px 20px 25px}.shop-product{width:min(100%,300px)}.shop-product-visual img{max-height:44vh}}
+
+
+/* Subtle darkroom treatment for the Full Auto Chain photos — restrained, not overloaded. */
+.shop-product-visual{isolation:isolate;background:#030303}
+.shop-product-visual img{
+  filter:grayscale(.52) brightness(.78) contrast(1.12) sepia(.06);
+  transition:filter .25s ease;
+}
+.shop-product-visual:hover img{filter:grayscale(.38) brightness(.88) contrast(1.12) sepia(.04)}
+.shop-product-visual:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    repeating-linear-gradient(180deg,rgba(220,220,220,.035) 0 1px,transparent 1px 4px),
+    linear-gradient(90deg,rgba(255,255,255,.025),transparent 16%,transparent 84%,rgba(255,255,255,.025));
+  opacity:.42;mix-blend-mode:soft-light;
+}
+.shop-product-visual:before{
+  content:"";position:absolute;left:0;right:0;top:43%;height:1px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(180,155,160,.16),rgba(145,160,175,.12),transparent);
+  opacity:.65;
+}
