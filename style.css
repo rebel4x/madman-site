@@ -289,3 +289,82 @@
   .flower-link .mad-eye{width:clamp(66px,16vw,88px)}
   .madman{left:33%;top:31%}
 }
+
+
+/* Shadow-dark MADMAN eyes: charcoal sclera and restrained oxblood details. */
+.flower-link .mad-eye{
+  opacity:.9;
+  filter:
+    drop-shadow(0 2px 5px rgba(0,0,0,.95))
+    drop-shadow(0 0 5px rgba(65,0,11,.34));
+}
+.flower-link .eye-halo{
+  fill:#070506;
+  stroke:#390710;
+  stroke-width:4.5;
+}
+.flower-link .eye-white{
+  fill:#30292b;
+  stroke:#0e090b;
+  stroke-width:2.4;
+}
+.flower-link .eye-white-shade{
+  fill:#100c0e;
+  opacity:.78;
+}
+.flower-link .eye-vein{
+  stroke:#5b101d;
+  opacity:.7;
+}
+.flower-link .eye-upper{
+  stroke:#741629;
+  stroke-width:3.4;
+}
+.flower-link .eye-lower{
+  stroke:#080507;
+  stroke-width:5;
+}
+.flower-link .eye-corner{
+  stroke:#4a0b17;
+  opacity:.9;
+}
+.flower-link .eye-iris-ring{
+  fill:#100307;
+  stroke:#3b0712;
+  stroke-width:2.5;
+}
+.flower-link .eye-iris{
+  fill:#790b20;
+  stroke:#a3293d;
+  stroke-width:1.5;
+}
+.flower-link .eye-iris-lines{
+  stroke:#390713;
+  opacity:.88;
+}
+.flower-link .eye-pupil-core{
+  fill:#020102;
+  stroke:#1b050a;
+}
+.flower-link .eye-glint{
+  fill:#c5aeb0;
+  opacity:.62;
+}
+.flower-link .eye-glint-small{
+  fill:#8b4a53;
+  opacity:.55;
+}
+.flower-link .eye-top-highlight{
+  stroke:#a43b4b;
+  opacity:.22;
+}
+.flower-link .eye-lash{
+  stroke:#100609;
+}
+.flower-link:hover .mad-eye,
+.flower-link:focus-visible .mad-eye{
+  opacity:1;
+  filter:
+    drop-shadow(0 2px 6px rgba(0,0,0,.98))
+    drop-shadow(0 0 9px rgba(112,0,20,.52));
+}
