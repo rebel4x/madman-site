@@ -116,3 +116,8 @@
 @media(prefers-reduced-motion:reduce){
   .shop-product-visual[data-bottom-glitch="true"]:before{animation:none}
 }
+
+
+/* Fifth flower — direct entrance to MADMAN. */
+.madman{left:50%;top:25%}
+@media(max-width:700px){.madman{left:50%;top:19%}}
