@@ -1,7 +1,7 @@
 (() => {
   // Set this to the PayPal Payment Link from the seller's PayPal Business account.
   // Customer card details are entered on PayPal's hosted checkout, not on this site.
-  const PAYPAL_PAYMENT_URL = '';
+  const CASH_APP_PAYMENT_URL = 'https://cash.app/$vangu4rd';
   const wrap = document.getElementById('vesperWrap');
   const figure = document.getElementById('vesper');
   const status = document.getElementById('status');
@@ -43,8 +43,8 @@
   const shopCartView = document.getElementById('shopCartView');
   const shopCheckoutView = document.getElementById('shopCheckoutView');
   const shopCartCount = document.getElementById('shopCartCount');
-  const paypalCheckoutLink = document.getElementById('paypalCheckoutLink');
-  const paypalSetupMessage = document.getElementById('paypalSetupMessage');
+  const cashAppCheckoutLink = document.getElementById('cashAppCheckoutLink');
+  const cashAppSetupMessage = document.getElementById('cashAppSetupMessage');
   let cartHasChain = false;
 
   const showShopStage = (stage) => {
@@ -52,9 +52,9 @@
     shopCartView.hidden = stage !== 'cart';
     shopCheckoutView.hidden = stage !== 'checkout';
     shopCartCount.textContent = cartHasChain ? '1' : '0';
-    paypalCheckoutLink.hidden = !PAYPAL_PAYMENT_URL;
-    paypalSetupMessage.hidden = Boolean(PAYPAL_PAYMENT_URL);
-    if (PAYPAL_PAYMENT_URL) paypalCheckoutLink.href = PAYPAL_PAYMENT_URL;
+    cashAppCheckoutLink.hidden = !CASH_APP_PAYMENT_URL;
+    cashAppSetupMessage.hidden = Boolean(CASH_APP_PAYMENT_URL);
+    if (CASH_APP_PAYMENT_URL) cashAppCheckoutLink.href = CASH_APP_PAYMENT_URL;
   };
   document.getElementById('addToCartButton').addEventListener('click', () => {
     cartHasChain = true;
