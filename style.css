@@ -88,3 +88,31 @@
   background:linear-gradient(90deg,transparent,rgba(180,155,160,.16),rgba(145,160,175,.12),transparent);
   opacity:.65;
 }
+
+
+/* Restrained bottom-edge VHS glitch on worn/detail photos only. */
+.shop-product-visual:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(220,220,220,.022) 0 1px,transparent 1px 5px);
+  opacity:.28;mix-blend-mode:screen;
+}
+.shop-product-visual:before{content:none}
+.shop-product-visual[data-bottom-glitch="true"]:before{
+  content:"";display:block;position:absolute;z-index:2;left:0;right:0;bottom:0;top:auto;height:19%;
+  pointer-events:none;opacity:.78;
+  background:
+    linear-gradient(180deg,transparent 0%,rgba(0,0,0,.08) 22%,rgba(0,0,0,.34) 100%),
+    repeating-linear-gradient(180deg,transparent 0 5px,rgba(220,220,220,.18) 5px 6px,transparent 6px 9px),
+    linear-gradient(90deg,transparent 0 4%,rgba(190,190,190,.12) 4% 10%,transparent 10% 24%,rgba(165,185,195,.18) 24% 31%,transparent 31% 58%,rgba(190,170,175,.16) 58% 66%,transparent 66% 84%,rgba(210,210,210,.12) 84% 91%,transparent 91%);
+  mix-blend-mode:screen;
+  animation:bottomSignalJitter 3.2s steps(2,end) infinite;
+}
+@keyframes bottomSignalJitter{
+  0%,88%,100%{transform:translateX(0);opacity:.58}
+  90%{transform:translateX(2px);opacity:.86}
+  94%{transform:translateX(-3px);opacity:.68}
+  97%{transform:translateX(1px);opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .shop-product-visual[data-bottom-glitch="true"]:before{animation:none}
+}

@@ -29,7 +29,7 @@
   const close = () => { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden','true'); };
   const content = {
     notes: { kicker:'A NOTE LEFT IN THE WALL', title:'Notes', text:'The lights flicker even when the power is gone. Do not follow the sound beneath the floor. If the figure moves, look away only once.', action:'OPEN THE GALLERY ↗', href:'gallery.html' },
-    shop: { kicker:'SHOP / AVAILABLE', title:'Bullet Chain', text:'', action:'', href:'' },
+    shop: { kicker:'SHOP / AVAILABLE', title:'Full Auto Chain', text:'', action:'', href:'' },
     help: { kicker:'HOW TO MOVE THROUGH THIS PLACE', title:'Help', text:'Choose one of the flower markers. Gallery opens the photo archive. Notes and shop reveal hidden rooms. Music opens the MADMAN AWOKEN Spotify artist page. Move your pointer over Vesper and she will shift toward it. The game entrance is hidden here.', action:'ENTER THE GAME ↗', href:'https://madmanawoken.base44.app/' }
   };
   const shopProduct = document.getElementById('shopProduct');
@@ -46,6 +46,7 @@
   const showShopSlide = (index) => {
     currentShopSlide = (index + shopSlides.length) % shopSlides.length;
     const slide = shopSlides[currentShopSlide];
+    shopProductVisual.dataset.bottomGlitch = currentShopSlide === 0 ? 'false' : 'true';
     shopProductImage.src = slide.src;
     shopProductImage.alt = slide.alt;
     shopProductCount.textContent = String(currentShopSlide + 1).padStart(2,'0') + ' / ' + String(shopSlides.length).padStart(2,'0') + ' — ' + slide.label;
