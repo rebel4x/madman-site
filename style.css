@@ -121,3 +121,81 @@
 /* Fifth flower — direct entrance to MADMAN. */
 .madman{left:50%;top:25%}
 @media(max-width:700px){.madman{left:50%;top:19%}}
+
+
+/* Full-frame STATIC analog interference on worn/detail slides only. */
+.shop-product-visual:after,
+.shop-product-visual:before{
+  content:none;
+  animation:none!important;
+}
+.shop-product-visual[data-bottom-glitch="true"]{
+  isolation:isolate;
+}
+.shop-product-visual[data-bottom-glitch="true"]:after{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.36;
+  mix-blend-mode:screen;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(235,235,235,.12) 0,
+      rgba(235,235,235,.12) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 17px,
+      rgba(205,215,225,.055) 17px,
+      rgba(205,215,225,.055) 18px,
+      transparent 19px,
+      transparent 37px
+    ),
+    repeating-radial-gradient(
+      circle at 23% 37%,
+      rgba(245,245,245,.17) 0,
+      rgba(245,245,245,.17) .45px,
+      transparent .8px,
+      transparent 2.8px
+    );
+}
+.shop-product-visual[data-bottom-glitch="true"]:before{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.26;
+  mix-blend-mode:screen;
+  background:
+    linear-gradient(180deg,
+      transparent 0 8%,
+      rgba(220,225,230,.18) 8.2%,
+      transparent 8.8% 24%,
+      rgba(20,20,20,.22) 24.5%,
+      transparent 25% 43%,
+      rgba(220,225,230,.15) 43.4%,
+      transparent 44% 69%,
+      rgba(220,225,230,.17) 69.5%,
+      transparent 70% 88%,
+      rgba(20,20,20,.2) 88.5%,
+      transparent 89%
+    ),
+    linear-gradient(90deg,
+      transparent 0 11%,
+      rgba(210,220,225,.16) 11.3% 12.2%,
+      transparent 12.7% 55%,
+      rgba(220,210,210,.14) 55.4% 56.2%,
+      transparent 56.7% 82%,
+      rgba(210,220,225,.13) 82.4% 83.1%,
+      transparent 83.6%
+    );
+}
