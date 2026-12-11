@@ -137,16 +137,70 @@
       </section>
 
       <section class="shop-stage" id="shopCheckoutView" hidden aria-label="Checkout">
-        <div class="shop-stage-kicker">SECURE CHECKOUT</div>
+        <div class="shop-stage-kicker">SHIPPING / SECURE CHECKOUT</div>
         <h3 class="shop-checkout-title">Your order</h3>
         <div class="shop-checkout-line"><span>Full Auto Chain × 1</span><strong>$25.00</strong></div>
         <div class="shop-cart-total"><span>SUBTOTAL</span><strong>$25.00</strong></div>
-        <p class="shop-stage-note">Complete payment in Cash App. Send $25 to $vangu4rd and add the note “Full Auto Chain.” Confirm the recipient before paying. This website never asks for or stores your card details.</p>
-        <a class="shop-cashapp-button" id="cashAppCheckoutLink" href="https://cash.app/$vangu4rd" target="_blank" rel="noopener noreferrer">OPEN CASH APP TO PAY <span>↗</span></a>
+        <p class="shop-stage-note">Enter the address where your Full Auto Chain should be shipped. Once your details are submitted, you can pay $25 through Cash App. Do not enter card details here.</p>
+
+        <form class="shipping-form" id="shippingForm">
+          <input type="hidden" name="_subject" value="MADMAN AWOKEN — Full Auto Chain shipping order">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="order" value="Full Auto Chain — 1 item — $25.00">
+          <input type="text" name="_honey" class="shipping-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="shipping-field shipping-full" for="shippingName">FULL NAME <span>*</span>
+            <input id="shippingName" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Name on the delivery">
+          </label>
+          <label class="shipping-field" for="shippingEmail">EMAIL <span>*</span>
+            <input id="shippingEmail" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com">
+          </label>
+          <label class="shipping-field" for="shippingPhone">PHONE (OPTIONAL)
+            <input id="shippingPhone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Phone number">
+          </label>
+          <label class="shipping-field shipping-full" for="shippingAddress1">STREET ADDRESS <span>*</span>
+            <input id="shippingAddress1" name="address_line_1" type="text" autocomplete="address-line1" required maxlength="150" placeholder="Street address">
+          </label>
+          <label class="shipping-field shipping-full" for="shippingAddress2">APARTMENT / UNIT (OPTIONAL)
+            <input id="shippingAddress2" name="address_line_2" type="text" autocomplete="address-line2" maxlength="100" placeholder="Apartment, suite, unit, etc.">
+          </label>
+          <label class="shipping-field" for="shippingCity">CITY <span>*</span>
+            <input id="shippingCity" name="city" type="text" autocomplete="address-level2" required maxlength="100" placeholder="City">
+          </label>
+          <label class="shipping-field" for="shippingState">STATE / REGION <span>*</span>
+            <input id="shippingState" name="state_region" type="text" autocomplete="address-level1" required maxlength="100" placeholder="State">
+          </label>
+          <label class="shipping-field" for="shippingPostal">ZIP / POSTAL CODE <span>*</span>
+            <input id="shippingPostal" name="postal_code" type="text" autocomplete="postal-code" required maxlength="20" placeholder="ZIP code">
+          </label>
+          <label class="shipping-field" for="shippingCountry">COUNTRY <span>*</span>
+            <select id="shippingCountry" name="country" autocomplete="country-name" required>
+              <option value="United States" selected>United States</option>
+              <option value="Canada">Canada</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label class="shipping-consent shipping-full">
+            <input type="checkbox" name="shipping_consent" value="Confirmed" required>
+            <span>I confirm this shipping information is correct and agree that it will be sent through FormSubmit to inquiriesrebel@gmail.com to fulfill my order.</span>
+          </label>
+
+          <button class="shop-add-button shipping-submit shipping-full" id="shippingSubmitButton" type="submit">SUBMIT SHIPPING DETAILS <span>→</span></button>
+          <p class="shipping-form-status shipping-full" id="shippingFormStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="shipping-success" id="shippingSuccess" hidden role="status" aria-live="polite">
+          <strong>SHIPPING DETAILS SUBMITTED</strong>
+          <span>Your details have been submitted. You can now send $25 to $vangu4rd in Cash App. Your order is not paid until the payment is received and confirmed.</span>
+        </div>
+        <a class="shop-cashapp-button" id="cashAppCheckoutLink" href="https://cash.app/$vangu4rd" target="_blank" rel="noopener noreferrer" hidden>OPEN CASH APP TO PAY <span>↗</span></a>
         <div class="shop-cashapp-pending" id="cashAppSetupMessage" hidden>
           <strong>CASH APP PAYMENT LINK</strong>
           <span>Open Cash App to send $25 to $vangu4rd for Full Auto Chain.</span>
         </div>
+        <p class="shipping-privacy-note">Shipping details are processed by FormSubmit and emailed to the seller. <a href="https://formsubmit.io/privacy/" target="_blank" rel="noopener noreferrer">FormSubmit privacy information</a>.</p>
         <button class="shop-back-button" id="backToCartButton" type="button">← BACK TO CART</button>
       </section>
     </div>

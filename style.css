@@ -464,3 +464,52 @@
 .shop-cashapp-pending strong,.shop-cashapp-pending span{display:block}
 .shop-cashapp-pending strong{color:#c3ab8a;font-size:8px;letter-spacing:.2em}
 .shop-cashapp-pending span{margin-top:7px;color:#958b80;font-size:9px;line-height:1.6}
+
+
+/* Shipping address form in the checkout flow */
+.shipping-form{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;
+  margin:16px 0 8px;text-align:left;
+}
+.shipping-form[hidden],.shipping-success[hidden]{display:none}
+.shipping-field{
+  display:flex;flex-direction:column;gap:6px;min-width:0;
+  color:#aaa2aa;font-size:8px;letter-spacing:.16em;
+}
+.shipping-field span{color:#bd5363}
+.shipping-field input,.shipping-field select{
+  width:100%;min-width:0;min-height:39px;padding:10px 11px;
+  border:1px solid rgba(170,160,170,.26);border-radius:0;
+  outline:none;background:#09090b;color:#e2dce0;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;
+}
+.shipping-field input::placeholder{color:#625d64}
+.shipping-field input:focus,.shipping-field select:focus{
+  border-color:rgba(160,40,58,.76);box-shadow:0 0 0 1px rgba(130,15,32,.15);
+}
+.shipping-full{grid-column:1/-1}
+.shipping-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.shipping-consent{
+  display:flex;align-items:flex-start;gap:9px;margin:4px 0 0;
+  color:#89828b;font-size:8px;line-height:1.65;letter-spacing:.04em;
+}
+.shipping-consent input{margin:2px 0 0;accent-color:#8d1730;flex:0 0 auto}
+.shipping-submit{margin-top:2px}
+.shipping-submit:disabled{opacity:.55;cursor:wait}
+.shipping-form-status{min-height:0;margin:0;color:#aaa2aa;font-size:9px;line-height:1.6;text-align:center}
+.shipping-form-status.is-pending{min-height:18px;color:#b8a9ae}
+.shipping-form-status.is-error{min-height:18px;color:#d46c79}
+.shipping-success{
+  margin:14px 0 4px;padding:15px 13px;border:1px solid rgba(145,55,68,.38);
+  background:rgba(60,7,17,.12);text-align:center;
+}
+.shipping-success strong,.shipping-success span{display:block}
+.shipping-success strong{color:#c87983;font-size:8px;letter-spacing:.2em}
+.shipping-success span{margin-top:8px;color:#a69ca3;font-size:9px;line-height:1.7}
+.shipping-privacy-note{margin:12px 0 4px!important;color:#716a73!important;font-size:8px!important;line-height:1.6!important;text-align:center}
+.shipping-privacy-note a{color:#a79ca6;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){
+  .shipping-form{grid-template-columns:1fr;gap:11px}
+  .shipping-full{grid-column:1}
+  .shipping-field input,.shipping-field select{min-height:42px}
+}

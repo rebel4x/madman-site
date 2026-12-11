@@ -32,7 +32,7 @@
   const content = {
     notes: { kicker:'A NOTE LEFT IN THE WALL', title:'Notes', text:'The lights flicker even when the power is gone. Do not follow the sound beneath the floor. If the figure moves, look away only once.', action:'OPEN THE GALLERY ↗', href:'gallery.html' },
     shop: { kicker:'SHOP / AVAILABLE', title:'Full Auto Chain', text:'', action:'', href:'' },
-    help: { kicker:'HOW TO MOVE THROUGH THIS PLACE', title:'Help', text:'Choose one of the flower markers. Gallery opens the photo archive. Notes and shop reveal hidden rooms. Music opens the MADMAN AWOKEN Spotify artist page. Move your pointer over Vesper and she will shift toward it. The game entrance is hidden here.', action:'ENTER THE GAME ↗', href:'https://madmanawoken.base44.app/' }
+    help: { kicker:'HOW TO MOVE THROUGH THIS PLACE', title:'Help', text:'Choose one of the eye markers. Gallery opens the photo archive. Notes and shop reveal hidden rooms. Music opens the MADMAN AWOKEN Spotify artist page. Move your pointer over Vesper and she will shift toward it. The game entrance is hidden here.', action:'ENTER THE GAME ↗', href:'https://madmanawoken.base44.app/' }
   };
   const shopProduct = document.getElementById('shopProduct');
   const shopProductImage = document.getElementById('shopProductImage');
@@ -44,7 +44,12 @@
   const shopCartCount = document.getElementById('shopCartCount');
   const cashAppCheckoutLink = document.getElementById('cashAppCheckoutLink');
   const cashAppSetupMessage = document.getElementById('cashAppSetupMessage');
+  const shippingForm = document.getElementById('shippingForm');
+  const shippingFormStatus = document.getElementById('shippingFormStatus');
+  const shippingSubmitButton = document.getElementById('shippingSubmitButton');
+  const shippingSuccess = document.getElementById('shippingSuccess');
   let cartHasChain = false;
+  let shippingSubmitted = false;
 
   const showShopStage = (stage) => {
     shopProductView.hidden = stage !== 'product';
@@ -52,9 +57,50 @@
     shopCheckoutView.hidden = stage !== 'checkout';
     shopCartCount.textContent = cartHasChain ? '1' : '0';
     cashAppCheckoutLink.href = CASH_APP_PAYMENT_URL;
-    cashAppCheckoutLink.hidden = !CASH_APP_PAYMENT_URL;
-    cashAppSetupMessage.hidden = Boolean(CASH_APP_PAYMENT_URL);
+    cashAppCheckoutLink.hidden = !CASH_APP_PAYMENT_URL || !shippingSubmitted;
+    cashAppSetupMessage.hidden = true;
+    shippingForm.hidden = shippingSubmitted;
+    shippingSuccess.hidden = !shippingSubmitted;
   };
+
+  shippingForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!shippingForm.reportValidity()) return;
+
+    shippingSubmitButton.disabled = true;
+    shippingSubmitButton.textContent = 'SENDING SHIPPING DETAILS…';
+    shippingFormStatus.textContent = 'Submitting securely…';
+    shippingFormStatus.className = 'shipping-form-status shipping-full is-pending';
+
+    try {
+      const formData = Object.fromEntries(new FormData(shippingForm).entries());
+      const response = await fetch('https://formsubmit.co/ajax/inquiriesrebel@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === false || result.success === 'false') {
+        throw new Error(result.message || 'The shipping form could not be sent. Please try again.');
+      }
+
+      shippingSubmitted = true;
+      shippingFormStatus.textContent = '';
+      shippingFormStatus.className = 'shipping-form-status shipping-full';
+      shippingSuccess.hidden = false;
+      shippingForm.hidden = true;
+      cashAppCheckoutLink.hidden = false;
+    } catch (error) {
+      shippingFormStatus.textContent = error.message || 'Could not send your shipping details. Please try again.';
+      shippingFormStatus.className = 'shipping-form-status shipping-full is-error';
+    } finally {
+      shippingSubmitButton.disabled = false;
+      shippingSubmitButton.innerHTML = 'SUBMIT SHIPPING DETAILS <span>→</span>';
+    }
+  });
   document.getElementById('addToCartButton').addEventListener('click', () => {
     cartHasChain = true;
     showShopStage('cart');
@@ -64,6 +110,11 @@
   });
   document.getElementById('removeFromCartButton').addEventListener('click', () => {
     cartHasChain = false;
+    shippingSubmitted = false;
+    shippingForm.reset();
+    shippingFormStatus.textContent = '';
+    shippingSuccess.hidden = true;
+    cashAppCheckoutLink.hidden = true;
     showShopStage('product');
   });
   document.getElementById('backToProductButton').addEventListener('click', () => showShopStage('product'));
